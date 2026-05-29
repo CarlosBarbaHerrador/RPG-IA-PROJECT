@@ -81,7 +81,7 @@ export function NameScreen({ game }: Props) {
           ))}
         </div>
         <div style={{ fontSize: "0.78rem", color: "#9a8060" }}>
-          ❤️ HP: {20 + (prev.constitucion || 0) * 2}
+          ❤️ HP: {20 + (prev.defensa || 0) * 2}
         </div>
       </div>
       <div style={{ display: "flex", gap: "1rem" }}>
