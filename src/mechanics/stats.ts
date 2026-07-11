@@ -3,6 +3,8 @@ import { STAT_KEYS } from "../types";
 import { FLAT_RACES } from "../data/races";
 import { CLASSES } from "../data/classes";
 
+export const CLASS_SCALE = 10;
+
 export function buildStats(raceName: string | null, className: string | null): Stats {
   const s: Stats = {} as Stats;
   STAT_KEYS.forEach(k => s[k] = 0);
@@ -10,16 +12,27 @@ export function buildStats(raceName: string | null, className: string | null): S
   const raceData = raceName ? FLAT_RACES.find(r => r.name === raceName) : null;
   const classData = className ? CLASSES.find(c => c.name === className) : null;
 
-  if (classData) {
-    Object.entries(classData.baseStats).forEach(([k, v]) => {
-      if (v) s[k as keyof Stats] = (s[k as keyof Stats] || 0) + v;
-    });
-  }
   if (raceData) {
     Object.entries(raceData.baseStats).forEach(([k, v]) => {
       if (v) s[k as keyof Stats] = (s[k as keyof Stats] || 0) + v;
     });
   }
+  if (classData) {
+    Object.entries(classData.baseStats).forEach(([k, v]) => {
+      if (v) s[k as keyof Stats] = (s[k as keyof Stats] || 0) + v * CLASS_SCALE;
+    });
+  }
+
+  // Derive senses from main stats × racial multipliers
+  if (raceData) {
+    const m = raceData.senseMult;
+    s.vista    = Math.floor(s.agilidad    * m.vis / 100);
+    s.oido     = Math.floor(s.velocidad   * m.oid / 100);
+    s.olfato   = Math.floor(s.fuerza      * m.olf / 100);
+    s.tacto    = Math.floor(s.defensa     * m.tac / 100);
+    s.inteligencia = Math.floor(s.magia   * m.int / 100);
+  }
+
   return s;
 }
 
@@ -78,5 +91,5 @@ export function getAvailableClasses(raceName: string | null): ClassData[] {
 }
 
 export function calcMaxHp(defensa: number, level: number = 1): number {
-  return 20 + defensa * 3 + (level - 1) * 6;
+  return Math.floor(defensa * 2 / 3) + (level - 1) * 20 + 20;
 }

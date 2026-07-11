@@ -3,7 +3,7 @@
 export const CLASSES: ClassData[] = [
   {
     name:"Guerrero", icon:"⚔️", desc:"Maestro del combate físico. Especialista en armas y tácticas de batalla.",
-    baseStats:{fuerza:4, defensa:3, agilidad:2, velocidad:2, magia:0, vista:1, oido:1, olfato:1, tacto:1, inteligencia:1},
+    baseStats:{fuerza:4, defensa:3, agilidad:2, velocidad:2, magia:0},
     primaryStats:["fuerza"], secondaryStats:["defensa"],
     equipment:["Espada larga","Ropa de viaje","20 monedas de oro"],
     abilities:[
@@ -40,7 +40,7 @@ export const CLASSES: ClassData[] = [
   },
   {
     name:"Bárbaro", icon:"🪓", desc:"Rabia pura. En combate se vuelve bestial. Sin armadura ni miedo.",
-    baseStats:{fuerza:5, defensa:2, agilidad:2, velocidad:3, magia:0, vista:1, oido:1, olfato:2, tacto:1, inteligencia:0},
+    baseStats:{fuerza:5, defensa:2, agilidad:2, velocidad:3, magia:0},
     primaryStats:["fuerza"], secondaryStats:["velocidad"],
     equipment:["Hacha a 2 manos","Ropa tribal","20 monedas de oro"],
     abilities:[
@@ -73,7 +73,7 @@ export const CLASSES: ClassData[] = [
   },
   {
     name:"Tanque", icon:"🛡️", desc:"Muro de carne y acero. Absorbe daño para proteger a sus aliados.",
-    baseStats:{fuerza:2, defensa:5, agilidad:1, velocidad:1, magia:0, vista:1, oido:1, olfato:1, tacto:1, inteligencia:1},
+    baseStats:{fuerza:2, defensa:5, agilidad:1, velocidad:1, magia:0},
     primaryStats:["defensa"], secondaryStats:["fuerza"],
     equipment:["Escudo de roble","Armadura de placas","20 monedas de oro"],
     abilities:[
@@ -105,7 +105,7 @@ export const CLASSES: ClassData[] = [
   },
   {
     name:"Pícaro", icon:"🗡️", desc:"Las sombras son su hogar. Golpea cuando nadie mira.",
-    baseStats:{fuerza:1, defensa:1, agilidad:5, velocidad:4, magia:0, vista:4, oido:3, olfato:1, tacto:3, inteligencia:2},
+    baseStats:{fuerza:1, defensa:1, agilidad:5, velocidad:4, magia:0},
     primaryStats:["agilidad"], secondaryStats:["velocidad"],
     equipment:["Daga","Ropa oscura","20 monedas de oro"],
     abilities:[
@@ -137,7 +137,7 @@ export const CLASSES: ClassData[] = [
   },
   {
     name:"Paladín", icon:"🛡️", desc:"Guerrero sagrado. Juramento divino. Protege y destruye el mal.",
-    baseStats:{fuerza:3, defensa:4, agilidad:2, velocidad:2, magia:1, vista:2, oido:1, olfato:1, tacto:1, inteligencia:2},
+    baseStats:{fuerza:3, defensa:4, agilidad:2, velocidad:2, magia:1},
     primaryStats:["defensa"], secondaryStats:["fuerza"],
     equipment:["Espada larga","Armadura de placas","Símbolo sagrado","20 monedas de oro"],
     abilities:[
@@ -170,7 +170,7 @@ export const CLASSES: ClassData[] = [
   },
   {
     name:"Druida", icon:"🌿", desc:"Habla con la naturaleza. Se transforma en bestias y controla el terreno.",
-    baseStats:{fuerza:1, defensa:2, agilidad:2, velocidad:2, magia:4, vista:3, oido:2, olfato:4, tacto:1, inteligencia:2},
+    baseStats:{fuerza:1, defensa:2, agilidad:2, velocidad:2, magia:4},
     primaryStats:["magia"], secondaryStats:["olfato"],
     equipment:["Báculo de tejo","Túnica de hojas","20 monedas de oro"], magicClass:true, cantrips:["Hablar con Plantas","Detectar Vida"],
     abilities:[
@@ -213,7 +213,7 @@ export const CLASSES: ClassData[] = [
   },
   {
     name:"Bardo", icon:"🎶", desc:"Músico, espía, mago, amante. Todo en uno.",
-    baseStats:{fuerza:1, defensa:1, agilidad:3, velocidad:3, magia:3, vista:2, oido:5, olfato:1, tacto:2, inteligencia:3},
+    baseStats:{fuerza:1, defensa:1, agilidad:3, velocidad:3, magia:3},
     primaryStats:["oido"], secondaryStats:["agilidad"],
     equipment:["Laúd de maderas nobles","Ropa elegante","20 monedas de oro"],
     abilities:[
@@ -244,7 +244,7 @@ export const CLASSES: ClassData[] = [
   },
   {
     name:"Clérigo", icon:"✝️", desc:"Canal divino. Sana, protege y aplasta a los infieles.",
-    baseStats:{fuerza:2, defensa:3, agilidad:1, velocidad:1, magia:4, vista:2, oido:2, olfato:1, tacto:1, inteligencia:3},
+    baseStats:{fuerza:2, defensa:3, agilidad:1, velocidad:1, magia:4},
     primaryStats:["magia"], secondaryStats:["defensa"],
     equipment:["Maza de madera","Hábito de novicio","Símbolo sagrado","20 monedas de oro"], magicClass:true, cantrips:["Luz","Estabilizar"],
     abilities:[
@@ -288,7 +288,7 @@ export const CLASSES: ClassData[] = [
   },
   {
     name:"Cazador", icon:"🏹", desc:"Rastreador sin igual. Combate a distancia. Supervivencia.",
-    baseStats:{fuerza:2, defensa:1, agilidad:4, velocidad:3, magia:0, vista:5, oido:3, olfato:3, tacto:1, inteligencia:2},
+    baseStats:{fuerza:2, defensa:1, agilidad:4, velocidad:3, magia:0},
     primaryStats:["vista"], secondaryStats:["agilidad"],
     equipment:["Arco compuesto","Ropa de explorador","20 monedas de oro"],
     abilities:[
@@ -319,7 +319,7 @@ export const CLASSES: ClassData[] = [
   },
   {
     name:"Monje", icon:"👊", desc:"Cuerpo y mente como arma. Ki fluye en sus venas.",
-    baseStats:{fuerza:3, defensa:3, agilidad:4, velocidad:4, magia:1, vista:2, oido:2, olfato:1, tacto:2, inteligencia:2},
+    baseStats:{fuerza:3, defensa:3, agilidad:4, velocidad:4, magia:1},
     primaryStats:["agilidad"], secondaryStats:["velocidad"],
     equipment:["Bastón de bambú","Ropas de monje","20 monedas de oro"],
     abilities:[
@@ -351,7 +351,7 @@ export const CLASSES: ClassData[] = [
   },
   {
     name:"Mago", icon:"🔮", desc:"Canaliza magia arcana. Aprende con grimorios y maestros.",
-    baseStats:{fuerza:0, defensa:1, agilidad:1, velocidad:1, magia:5, vista:3, oido:1, olfato:1, tacto:1, inteligencia:5},
+    baseStats:{fuerza:0, defensa:1, agilidad:1, velocidad:1, magia:5},
     primaryStats:["magia"], secondaryStats:["inteligencia"],
     equipment:["Báculo de madera","Túnica de aprendiz","Grimorio básico","20 monedas de oro"], magicClass:true, cantrips:["Mano Mágica","Detección Mágica"],
     abilities:[
@@ -393,7 +393,7 @@ export const CLASSES: ClassData[] = [
   },
   {
     name:"Hechicero", icon:"✨", desc:"Magia innata en la sangre. No necesita grimorios.",
-    baseStats:{fuerza:0, defensa:1, agilidad:2, velocidad:2, magia:5, vista:2, oido:1, olfato:1, tacto:1, inteligencia:3},
+    baseStats:{fuerza:0, defensa:1, agilidad:2, velocidad:2, magia:5},
     primaryStats:["magia"], secondaryStats:["inteligencia"],
     equipment:["Orbe de cristal","Ropa con runas","20 monedas de oro"], magicClass:true, cantrips:["Prestidigitación","Chispa"],
     abilities:[
@@ -437,7 +437,7 @@ export const CLASSES: ClassData[] = [
   },
   {
     name:"Oráculo", icon:"🔯", desc:"Ve el pasado, presente y futuro. Manipula el destino.",
-    baseStats:{fuerza:0, defensa:1, agilidad:1, velocidad:1, magia:3, vista:5, oido:3, olfato:1, tacto:1, inteligencia:4},
+    baseStats:{fuerza:0, defensa:1, agilidad:1, velocidad:1, magia:3},
     primaryStats:["vista"], secondaryStats:["inteligencia"],
     equipment:["Cristal de visión","Túnica de adivino","20 monedas de oro"], magicClass:true, cantrips:["Visión Temporal","Leer Superficie"],
     abilities:[

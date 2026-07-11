@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { theme, modalOverlay, btnB } from "../../styles";
 
 interface GuildInfo {
   emoji: string;
@@ -50,11 +51,6 @@ const NATIONS_DATA: NationInfo[] = [
   },
 ];
 
-const btnBack = {
-  background: "#2a1a0a", color: "#b8a070", border: "1px solid #5a3a1a",
-  padding: "0.5rem 1.2rem", borderRadius: "6px", cursor: "pointer", fontSize: "0.85rem", fontFamily: "Georgia,serif" as const
-};
-
 interface Props {
   onClose: () => void;
 }
@@ -63,99 +59,101 @@ export function NationsModal({ onClose }: Props) {
   const [selectedNation, setSelectedNation] = useState<NationInfo | null>(null);
   const [selectedGuild, setSelectedGuild] = useState<GuildInfo | null>(null);
 
-  const handleBack = () => {
-    if (selectedGuild) { setSelectedGuild(null); return; }
-    if (selectedNation) { setSelectedNation(null); return; }
-    onClose();
-  };
-
   const isVertonia = selectedNation?.name === "Vertonia";
 
+  const cardBase: React.CSSProperties = {
+    background: `linear-gradient(160deg, ${theme.bg}, ${theme.bgCard})`,
+    border: `1px solid ${theme.border}`,
+    borderRadius: "10px", padding: "1rem",
+  };
+
   return (
-    <div style={{
-      position: "fixed", inset: 0, background: "rgba(0,0,0,0.92)",
-      zIndex: 100, overflowY: "auto", padding: "0.8rem"
-    }}>
+    <div style={modalOverlay}>
       <div style={{
-        maxWidth: "600px", margin: "0 auto", background: "#110d06",
-        border: "2px solid #5a3a1a", borderRadius: "10px", padding: "1.2rem"
+        maxWidth: "600px", margin: "2rem auto",
+        background: `linear-gradient(160deg, #1a0c28, #0e0816)`,
+        border: `1px solid ${theme.borderLight}`,
+        borderRadius: "16px", padding: "1.2rem",
+        boxShadow: `0 0 80px ${theme.purpleDim}12, 0 8px 32px rgba(0,0,0,0.4)`,
+        animation: "slideUp 0.35s ease",
       }}>
         {/* Header */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.8rem" }}>
-          <h2 style={{ color: "#f0c060", margin: 0, fontSize: "1.1rem" }}>
+          <h2 style={{ color: theme.gold, margin: 0, fontSize: "1.2rem", textShadow: `0 0 15px ${theme.gold}20` }}>
             {selectedGuild ? selectedGuild.name : selectedNation ? selectedNation.name : "🗺️ Mapa de Aethoria"}
           </h2>
           <button onClick={onClose} style={{
-            background: "#3a1a0a", color: "#e8d5a3", border: "none",
-            padding: "0.3rem 0.7rem", borderRadius: "6px", cursor: "pointer"
-          }}>✕</button>
+            background: theme.bgCardHover, color: theme.text, border: `1px solid ${theme.borderLight}`,
+            padding: "0.3rem 0.7rem", borderRadius: "6px", cursor: "pointer",
+            transition: "all 0.2s", fontSize: "0.85rem",
+          }}
+            onMouseEnter={e => { e.currentTarget.style.background = theme.red + "20"; e.currentTarget.style.color = theme.red; }}
+            onMouseLeave={e => { e.currentTarget.style.background = theme.bgCardHover; e.currentTarget.style.color = theme.text; }}
+          >✕</button>
         </div>
 
-        {/* Guild detail view */}
+        {/* Guild detail */}
         {selectedGuild ? (
           <div>
-            <div style={{
-              background: "linear-gradient(135deg, #0e0a05, #1a1208)",
-              border: "1px solid #f0c060", borderRadius: "8px", padding: "1rem"
-            }}>
+            <div style={{ ...cardBase, border: `1px solid ${theme.gold}50` }}>
               <div style={{ fontSize: "2rem", marginBottom: "0.4rem" }}>{selectedGuild.emoji}</div>
-              <div style={{ color: "#f0c060", fontSize: "1.1rem", fontWeight: "bold", marginBottom: "0.3rem" }}>
+              <div style={{ color: theme.gold, fontSize: "1.1rem", fontWeight: "bold", marginBottom: "0.3rem" }}>
                 {selectedGuild.name}
               </div>
-              <div style={{ color: "#b8a070", fontSize: "0.85rem", lineHeight: "1.7", marginBottom: "0.6rem" }}>
+              <div style={{ color: theme.textDim, fontSize: "0.85rem", lineHeight: "1.7", marginBottom: "0.6rem" }}>
                 {selectedGuild.desc}
               </div>
               <div style={{
-                background: "#0a0e08", border: "1px solid #3a5a1a",
-                borderRadius: "6px", padding: "0.5rem 0.7rem"
+                background: `${theme.green}08`, border: `1px solid ${theme.green}30`,
+                borderRadius: "8px", padding: "0.5rem 0.7rem",
               }}>
-                <span style={{ color: "#80d060", fontSize: "0.72rem", fontWeight: "bold" }}>Rangos: </span>
-                <span style={{ color: "#a0c080", fontSize: "0.82rem" }}>{selectedGuild.ranks}</span>
+                <span style={{ color: theme.green, fontSize: "0.72rem", fontWeight: "bold" }}>Rangos: </span>
+                <span style={{ color: theme.green + "c0", fontSize: "0.82rem" }}>{selectedGuild.ranks}</span>
               </div>
             </div>
             <div style={{ textAlign: "center", marginTop: "0.8rem" }}>
-              <button onClick={() => setSelectedGuild(null)} style={btnBack}>← Volver a {selectedNation?.name}</button>
+              <button onClick={() => setSelectedGuild(null)} style={{ ...btnB }}
+                onMouseEnter={e => { e.currentTarget.style.borderColor = theme.gold + "60"; e.currentTarget.style.color = theme.gold; }}
+                onMouseLeave={e => { e.currentTarget.style.borderColor = theme.borderLight; e.currentTarget.style.color = theme.goldDim; }}
+              >← Volver a {selectedNation?.name}</button>
             </div>
           </div>
         ) : selectedNation ? (
-          /* Nation detail view */
+          /* Nation detail */
           <div>
-            <div style={{
-              background: "linear-gradient(135deg, #0e0a05, #1a1208)",
-              border: "1px solid #f0c060", borderRadius: "8px", padding: "1rem"
-            }}>
-              <div style={{ fontSize: "2.5rem", marginBottom: "0.4rem", textAlign: "center" }}>{selectedNation.emoji}</div>
-              <div style={{ color: "#f0c060", fontSize: "1.2rem", fontWeight: "bold", textAlign: "center", marginBottom: "0.6rem" }}>
+            <div style={{ ...cardBase, border: `1px solid ${theme.gold}50` }}>
+              <div style={{ fontSize: "2.5rem", marginBottom: "0.4rem", textAlign: "center", animation: "float 4s ease-in-out infinite" }}>{selectedNation.emoji}</div>
+              <div style={{ color: theme.gold, fontSize: "1.2rem", fontWeight: "bold", textAlign: "center", marginBottom: "0.6rem", textShadow: `0 0 15px ${theme.gold}15` }}>
                 {selectedNation.name}
               </div>
-              <div style={{ color: "#b8a070", fontSize: "0.85rem", lineHeight: "1.7", textAlign: "justify" }}>
+              <div style={{ color: theme.textDim, fontSize: "0.85rem", lineHeight: "1.7", textAlign: "justify" }}>
                 {selectedNation.desc}
               </div>
             </div>
 
-            {/* Guilds inside Vertonia */}
             {isVertonia && selectedNation.guilds && (
               <div style={{ marginTop: "0.8rem" }}>
-                <div style={{ color: "#f0c060", fontSize: "0.85rem", fontWeight: "bold", marginBottom: "0.4rem", textAlign: "center" }}>
-                  🏛️ Gremios en Vertonia
+                <div style={{ color: theme.gold, fontSize: "0.85rem", fontWeight: "bold", marginBottom: "0.4rem", textAlign: "center" }}>
+                  🏛️ Gremios
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "0.35rem" }}>
                   {selectedNation.guilds.map(g => (
                     <div key={g.name} onClick={() => setSelectedGuild(g)} style={{
-                      background: "#0a0e08", border: "1px solid #3a5a1a",
-                      borderRadius: "6px", padding: "0.6rem 0.8rem", cursor: "pointer",
+                      background: `linear-gradient(135deg, ${theme.green}08, ${theme.bg})`,
+                      border: `1px solid ${theme.green}30`,
+                      borderRadius: "8px", padding: "0.6rem 0.8rem", cursor: "pointer",
                       display: "flex", alignItems: "center", gap: "0.5rem",
-                      transition: "all 0.2s"
+                      transition: "all 0.2s",
                     }}
-                      onMouseEnter={e => (e.currentTarget.style.borderColor = "#80d060")}
-                      onMouseLeave={e => (e.currentTarget.style.borderColor = "#3a5a1a")}
+                      onMouseEnter={e => { e.currentTarget.style.borderColor = theme.green + "80"; e.currentTarget.style.boxShadow = `0 0 16px ${theme.green}10`; }}
+                      onMouseLeave={e => { e.currentTarget.style.borderColor = theme.green + "30"; e.currentTarget.style.boxShadow = "none"; }}
                     >
                       <span style={{ fontSize: "1.2rem" }}>{g.emoji}</span>
                       <div style={{ flex: 1 }}>
-                        <div style={{ color: "#a0c080", fontWeight: "bold", fontSize: "0.82rem" }}>{g.name}</div>
-                        <div style={{ color: "#6a8060", fontSize: "0.68rem" }}>{g.ranks}</div>
+                        <div style={{ color: theme.green, fontWeight: "bold", fontSize: "0.82rem" }}>{g.name}</div>
+                        <div style={{ color: theme.textDim, fontSize: "0.68rem" }}>{g.ranks}</div>
                       </div>
-                      <span style={{ color: "#5a7050", fontSize: "0.9rem" }}>→</span>
+                      <span style={{ color: theme.textDim, fontSize: "0.9rem" }}>→</span>
                     </div>
                   ))}
                 </div>
@@ -163,35 +161,38 @@ export function NationsModal({ onClose }: Props) {
             )}
 
             <div style={{ textAlign: "center", marginTop: "0.8rem" }}>
-              <button onClick={() => setSelectedNation(null)} style={btnBack}>← Volver al mapa</button>
+              <button onClick={() => setSelectedNation(null)} style={{ ...btnB }}
+                onMouseEnter={e => { e.currentTarget.style.borderColor = theme.gold + "60"; e.currentTarget.style.color = theme.gold; }}
+                onMouseLeave={e => { e.currentTarget.style.borderColor = theme.borderLight; e.currentTarget.style.color = theme.goldDim; }}
+              >← Volver al mapa</button>
             </div>
           </div>
         ) : (
-          /* Nation list view */
+          /* Nation list */
           <>
-            <p style={{ color: "#9a8060", fontSize: "0.78rem", marginBottom: "0.8rem", textAlign: "center" }}>
-              Seleccioná una nación para explorarla
+            <p style={{ color: theme.textDim, fontSize: "0.78rem", marginBottom: "0.8rem", textAlign: "center" }}>
+              Selecciona una nación para explorarla
             </p>
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.35rem" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
               {NATIONS_DATA.map(n => (
                 <div key={n.name} onClick={() => { setSelectedNation(n); setSelectedGuild(null); }} style={{
-                  background: "linear-gradient(135deg, #0e0a05, #120e08)",
-                  border: "1px solid #3a2a1a", borderRadius: "8px",
+                  background: `linear-gradient(160deg, ${theme.bg}, ${theme.bgCard})`,
+                  border: `1px solid ${theme.border}`, borderRadius: "10px",
                   padding: "0.7rem 0.9rem", cursor: "pointer",
                   display: "flex", alignItems: "center", gap: "0.6rem",
-                  transition: "all 0.2s"
+                  transition: "all 0.2s",
                 }}
-                  onMouseEnter={e => { e.currentTarget.style.borderColor = "#f0c060"; e.currentTarget.style.background = "linear-gradient(135deg, #1a1208, #1e160a)"; }}
-                  onMouseLeave={e => { e.currentTarget.style.borderColor = "#3a2a1a"; e.currentTarget.style.background = "linear-gradient(135deg, #0e0a05, #120e08)"; }}
+                  onMouseEnter={e => { e.currentTarget.style.borderColor = theme.gold + "60"; e.currentTarget.style.background = `linear-gradient(160deg, ${theme.bgCard}, ${theme.bgCardHover})`; e.currentTarget.style.boxShadow = `0 0 20px ${theme.gold}08`; }}
+                  onMouseLeave={e => { e.currentTarget.style.borderColor = theme.border; e.currentTarget.style.background = `linear-gradient(160deg, ${theme.bg}, ${theme.bgCard})`; e.currentTarget.style.boxShadow = "none"; }}
                 >
                   <span style={{ fontSize: "1.5rem", width: "2rem", textAlign: "center" }}>{n.emoji}</span>
                   <div style={{ flex: 1 }}>
-                    <div style={{ color: "#f0c060", fontWeight: "bold", fontSize: "0.85rem" }}>{n.name}</div>
-                    <div style={{ color: "#8a7060", fontSize: "0.68rem", lineHeight: "1.3", marginTop: "0.1rem" }}>
+                    <div style={{ color: theme.gold, fontWeight: "bold", fontSize: "0.85rem" }}>{n.name}</div>
+                    <div style={{ color: theme.textDim + "c0", fontSize: "0.68rem", lineHeight: "1.3", marginTop: "0.1rem" }}>
                       {n.desc.length > 80 ? n.desc.slice(0, 80) + "…" : n.desc}
                     </div>
                   </div>
-                  <span style={{ color: "#5a4a3a", fontSize: "1.1rem" }}>→</span>
+                  <span style={{ color: theme.textDim, fontSize: "1.1rem" }}>→</span>
                 </div>
               ))}
             </div>

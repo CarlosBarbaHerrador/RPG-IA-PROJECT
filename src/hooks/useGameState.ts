@@ -459,10 +459,12 @@ Las habilidades deben ser 2-4 habilidades que reflejen la descripción.`;
       }
 
       setMessages(prev => [...prev, { role: "assistant", content: processedText }]);
-    } catch {
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Error desconocido";
+      console.error("sendAction error:", msg);
       setMessages(prev => [...prev, {
         role: "assistant",
-        content: "*(Error. Inténtalo de nuevo.)*"
+        content: `*(Error: ${msg}. Inténtalo de nuevo.)*`
       }]);
     }
 

@@ -36,11 +36,20 @@ export interface RacialCombat {
   carga?: string;
 }
 
+export interface SenseMult {
+  vis: number;
+  oid: number;
+  olf: number;
+  tac: number;
+  int: number;
+}
+
 export interface Race {
   name: string;
   icon: string;
   desc: string;
   baseStats: Partial<Record<StatKey, number>>;
+  senseMult: SenseMult;
   restrictedClasses: string[];
   abilities: Ability[];
   evolutions: Evolution[];

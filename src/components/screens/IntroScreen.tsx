@@ -1,27 +1,13 @@
 import type { GameState } from "../../hooks/useGameState";
+import { theme, btnP, btnPHover, btnPLeave } from "../../styles";
 
-const cardS = (sel: boolean, col = "#f0c060") => ({
-  border: `2px solid ${sel ? col : "#3a2a1a"}`,
-  borderRadius: "8px", padding: "0.75rem", cursor: "pointer",
-  background: sel ? "#150f05" : "#110d06", transition: "all 0.2s"
-});
-const btnP = (active = true, col = "linear-gradient(135deg,#8b4513,#c8860a)") => ({
-  background: active ? col : "#333",
-  color: active ? "#fff" : "#666",
-  border: "none", padding: "0.7rem 2rem", fontSize: "0.95rem",
-  borderRadius: "8px", cursor: active ? "pointer" : "not-allowed",
-  fontFamily: "Georgia,serif" as const
-});
-const btnB = {
-  background: "#2a1a0a", color: "#b8a070",
-  border: "1px solid #5a3a1a", padding: "0.7rem 1.5rem",
-  fontSize: "0.95rem", borderRadius: "8px", cursor: "pointer",
-  fontFamily: "Georgia,serif" as const
-};
-const pageStyle = {
-  minHeight: "100vh", background: "#0a0612",
-  color: "#e8d5a3", fontFamily: "Georgia,serif" as const, padding: "1.2rem"
-};
+const stars = Array.from({ length: 60 }, (_, i) => ({
+  left: `${Math.random() * 100}%`,
+  top: `${Math.random() * 100}%`,
+  size: Math.random() * 2.5 + 1,
+  delay: `${Math.random() * 5}s`,
+  duration: `${3 + Math.random() * 4}s`,
+}));
 
 interface Props {
   game: GameState;
@@ -29,31 +15,115 @@ interface Props {
 
 export function IntroScreen({ game }: Props) {
   return (
-    <div style={{ ...pageStyle, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center" }}>
-      <div style={{ fontSize: "3rem", marginBottom: "1rem" }}>⚔️</div>
-      <h1 style={{ fontSize: "2.2rem", color: "#f0c060", marginBottom: "0.5rem", textShadow: "0 0 20px #f0c06080" }}>
-        Chronicles of Aethoria
-      </h1>
-      <p style={{ fontSize: "1rem", color: "#b8a070", maxWidth: "480px", lineHeight: "1.7", marginBottom: "2rem" }}>
-        Un mundo de Alta Fantasía te aguarda.
-      </p>
-      <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", justifyContent: "center" }}>
-        <button onClick={() => game.setPhase("race")} style={btnP()}>⚔️ Nueva Partida</button>
-        {game.hasSave && (
-          <button onClick={game.loadGame} style={btnP(true, "linear-gradient(135deg,#1a4a8a,#2060c0)")}>
-            📂 Continuar
+    <div className="page-enter" style={{
+      minHeight: "100vh",
+      background: `radial-gradient(ellipse at 50% 30%, #1a0a2e 0%, #0c0418 40%, ${theme.bg} 100%)`,
+      color: theme.text,
+      fontFamily: theme.font,
+      display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
+      textAlign: "center", position: "relative", overflow: "hidden",
+    }}>
+      {stars.map((s, i) => (
+        <div key={i} style={{
+          position: "fixed", left: s.left, top: s.top, width: s.size + "px", height: s.size + "px",
+          background: i % 3 === 0 ? theme.gold : i % 3 === 1 ? theme.purple : "#fff",
+          borderRadius: "50%", opacity: 0.3,
+          animation: `twinkle ${s.duration} ${s.delay} ease-in-out infinite`,
+          pointerEvents: "none", zIndex: 0,
+        }} />
+      ))}
+
+      <div style={{
+        position: "fixed", top: "10%", left: "5%", width: "200px", height: "200px",
+        background: `radial-gradient(circle, ${theme.purpleDim}12 0%, transparent 70%)`,
+        borderRadius: "50%", pointerEvents: "none", zIndex: 0,
+        animation: "float 6s ease-in-out infinite",
+      }} />
+      <div style={{
+        position: "fixed", bottom: "15%", right: "8%", width: "160px", height: "160px",
+        background: `radial-gradient(circle, ${theme.gold}08 0%, transparent 70%)`,
+        borderRadius: "50%", pointerEvents: "none", zIndex: 0,
+        animation: "float 8s ease-in-out infinite 2s",
+      }} />
+
+      <div style={{ position: "relative", zIndex: 1 }}>
+        <div style={{
+          width: "100px", height: "100px", borderRadius: "50%",
+          background: `radial-gradient(circle, ${theme.gold}25 0%, transparent 70%)`,
+          display: "flex", alignItems: "center", justifyContent: "center",
+          fontSize: "3.2rem", margin: "0 auto 1.5rem",
+          animation: "float 3s ease-in-out infinite",
+          filter: "drop-shadow(0 0 20px rgba(240,192,96,0.3))",
+        }}>
+          ⚔️
+        </div>
+
+        <h1 style={{
+          fontSize: "2.8rem", color: theme.gold, marginBottom: "0.5rem",
+          textShadow: `0 0 30px ${theme.gold}50, 0 0 60px ${theme.gold}15, 0 2px 4px rgba(0,0,0,0.5)`,
+          letterSpacing: "2px", fontWeight: "bold",
+        }}>
+          Chronicles of Aethoria
+        </h1>
+
+        <p style={{
+          fontSize: "1rem", color: theme.textDim, maxWidth: "420px",
+          lineHeight: "1.8", marginBottom: "3rem",
+          textShadow: "0 1px 3px rgba(0,0,0,0.5)",
+        }}>
+          Un mundo de Alta Fantasía te aguarda.
+          <br />
+          <span style={{ color: theme.purpleDim, fontSize: "0.85rem" }}>
+            Forja tu leyenda con la ayuda de la IA
+          </span>
+        </p>
+
+        <div style={{ display: "flex", gap: "1.2rem", flexWrap: "wrap", justifyContent: "center" }}>
+          <button
+            onClick={() => game.setPhase("race")}
+            style={btnP(true)}
+            onMouseEnter={btnPHover}
+            onMouseLeave={btnPLeave}
+          >
+            ⚔️  Nueva Partida
           </button>
+          {game.hasSave && (
+            <button
+              onClick={game.loadGame}
+              style={btnP(true, "#0f3460", "#1a6ab0")}
+              onMouseEnter={btnPHover}
+              onMouseLeave={btnPLeave}
+            >
+              📂  Continuar
+            </button>
+          )}
+        </div>
+
+        {game.hasSave && (
+          <div style={{
+            marginTop: "1.5rem", display: "flex", gap: "0.8rem",
+            alignItems: "center", justifyContent: "center",
+          }}>
+            <span style={{
+              color: theme.green + "90", fontSize: "0.78rem",
+              background: `${theme.green}08`, border: `1px solid ${theme.green}20`,
+              padding: "0.3rem 0.8rem", borderRadius: "20px",
+            }}>
+              💾  Partida guardada disponible
+            </span>
+            <button onClick={game.deleteSave} style={{
+              background: "none", border: `1px solid ${theme.red}40`, color: theme.red,
+              padding: "0.3rem 0.8rem", borderRadius: "20px", cursor: "pointer",
+              fontSize: "0.73rem", transition: "all 0.2s",
+            }}
+              onMouseEnter={e => { e.currentTarget.style.background = theme.red + "15"; }}
+              onMouseLeave={e => { e.currentTarget.style.background = "none"; }}
+            >
+              🗑  Borrar
+            </button>
+          </div>
         )}
       </div>
-      {game.hasSave && (
-        <div style={{ marginTop: "1rem", display: "flex", gap: "0.5rem", alignItems: "center" }}>
-          <span style={{ color: "#6a8060", fontSize: "0.78rem" }}>Partida guardada</span>
-          <button onClick={game.deleteSave} style={{
-            background: "none", border: "1px solid #5a3030", color: "#a06060",
-            padding: "0.2rem 0.5rem", borderRadius: "4px", cursor: "pointer", fontSize: "0.73rem"
-          }}>🗑 Borrar</button>
-        </div>
-      )}
     </div>
   );
 }

@@ -1,24 +1,7 @@
 import type { GameState } from "../../hooks/useGameState";
-import { getAvailableClasses } from "../../mechanics/stats";
+import { getAvailableClasses, CLASS_SCALE } from "../../mechanics/stats";
 import { isMagicClass } from "../../mechanics/magic";
-
-const pageStyle = {
-  minHeight: "100vh", background: "#0a0612",
-  color: "#e8d5a3", fontFamily: "Georgia,serif" as const, padding: "1.2rem"
-};
-const btnP = (active = true, col = "linear-gradient(135deg,#8b4513,#c8860a)") => ({
-  background: active ? col : "#333",
-  color: active ? "#fff" : "#666",
-  border: "none", padding: "0.7rem 2rem", fontSize: "0.95rem",
-  borderRadius: "8px", cursor: active ? "pointer" : "not-allowed",
-  fontFamily: "Georgia,serif" as const
-});
-const btnB = {
-  background: "#2a1a0a", color: "#b8a070",
-  border: "1px solid #5a3a1a", padding: "0.7rem 1.5rem",
-  fontSize: "0.95rem", borderRadius: "8px", cursor: "pointer",
-  fontFamily: "Georgia,serif" as const
-};
+import { theme, pageStyle, btnP, btnB, cardStyle, cardHover, cardLeave, gridStyle, btnPHover, btnPLeave, btnBHover, btnBLeave } from "../../styles";
 
 interface Props {
   game: GameState;
@@ -27,58 +10,81 @@ interface Props {
 export function ClassSelect({ game }: Props) {
   const avail = getAvailableClasses(game.selRace);
   return (
-    <div style={pageStyle}>
-      <h2 style={{ textAlign: "center", color: "#f0c060", marginBottom: "0.2rem" }}>🗡️ Elige tu Clase</h2>
-      <p style={{ textAlign: "center", color: "#b8a070", marginBottom: "1rem", fontSize: "0.82rem" }}>
-        {avail.length} clases para {game.selRace}
+    <div className="page-enter" style={pageStyle}>
+      <h2 style={{ textAlign: "center", color: theme.purple, marginBottom: "0.15rem", fontSize: "1.3rem", textShadow: `0 0 20px ${theme.purple}20` }}>
+        🗡️ Elige tu Clase
+      </h2>
+      <p style={{ textAlign: "center", color: theme.textDim, marginBottom: "1.2rem", fontSize: "0.82rem" }}>
+        {avail.length} clases disponibles para {game.selRace}
       </p>
-      <div style={{
-        display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(200px,1fr))",
-        gap: "0.6rem", maxWidth: "950px", margin: "0 auto 1.2rem"
-      }}>
+      <div style={gridStyle}>
         {avail.map(c => {
           const selected = game.selClass === c.name;
           return (
             <div key={c.name} onClick={() => {
               game.setSelClass(c.name);
               game.setSelMagicSchool(null);
-            }} style={{
-              border: `2px solid ${selected ? "#a060f0" : "#3a2a1a"}`,
-              borderRadius: "8px", padding: "0.75rem", cursor: "pointer",
-              background: selected ? "#150f05" : "#110d06", transition: "all 0.2s"
-            }}>
-              <div style={{ fontWeight: "bold", color: selected ? "#c090ff" : "#e8d5a3", marginBottom: "0.15rem", fontSize: "0.88rem" }}>
+            }} style={cardStyle(selected, theme.purple)}
+              onMouseEnter={selected ? undefined : cardHover}
+              onMouseLeave={selected ? undefined : cardLeave}
+            >
+              <div style={{ fontWeight: "bold", color: selected ? theme.purple : theme.text, marginBottom: "0.15rem", fontSize: "0.9rem", letterSpacing: "0.3px" }}>
                 {c.icon} {c.name}
               </div>
-              <div style={{ fontSize: "0.7rem", color: "#9a8060", lineHeight: "1.3", marginBottom: "0.25rem" }}>{c.desc}</div>
-              <div style={{ fontSize: "0.65rem", color: "#7090a0" }}>
-                {Object.entries(c.baseStats).map(([k, v]) => `+${v} ${k}`).join(" · ")}
+              <div style={{ fontSize: "0.66rem", color: theme.textDim, lineHeight: "1.4", marginBottom: "0.3rem" }}>{c.desc}</div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.2rem" }}>
+                {Object.entries(c.baseStats).filter(([, v]) => v > 0).sort(([, a], [, b]) => b - a).slice(0, 5).map(([k, v]) => (
+                  <span key={k} style={{
+                    fontSize: "0.58rem", color: theme.blue, background: `${theme.blue}10`,
+                    borderRadius: "3px", padding: "0.04rem 0.25rem", fontFamily: theme.fontMono,
+                    border: `1px solid ${theme.blue}20`,
+                  }}>
+                    {k.slice(0, 3).toUpperCase()}+{v * CLASS_SCALE}
+                  </span>
+                ))}
               </div>
               {isMagicClass(c.name) && (
-                <div style={{ fontSize: "0.65rem", color: "#80c0ff", marginTop: "0.2rem" }}>🔮 Requiere escuela mágica</div>
+                <div style={{ fontSize: "0.65rem", color: theme.blue, marginTop: "0.25rem" }}>
+                  🔮 Requiere escuela mágica
+                </div>
               )}
             </div>
           );
         })}
       </div>
-      <div style={{ textAlign: "center", marginBottom: "1.2rem", fontSize: "0.75rem", color: "#6a6050" }}>o</div>
+
+      <div style={{ display: "flex", alignItems: "center", gap: "1rem", justifyContent: "center", marginBottom: "1.2rem" }}>
+        <div style={{ flex: 1, maxWidth: "200px", height: "1px", background: `linear-gradient(90deg, transparent, ${theme.border})` }} />
+        <span style={{ fontSize: "0.75rem", color: theme.textDim + "60", letterSpacing: "1px", textTransform: "uppercase" }}>o</span>
+        <div style={{ flex: 1, maxWidth: "200px", height: "1px", background: `linear-gradient(90deg, ${theme.border}, transparent)` }} />
+      </div>
+
       <div style={{ textAlign: "center", marginBottom: "1.2rem" }}>
         <button
           onClick={() => game.setPhase("custom")}
           style={{
-            background: "linear-gradient(135deg,#3a1060,#6020a0)", color: "#d0b0ff",
-            border: "2px solid #8040c0", padding: "0.7rem 2rem", fontSize: "0.95rem",
-            borderRadius: "8px", cursor: "pointer", fontFamily: "Georgia,serif"
+            background: `linear-gradient(180deg, #4a1580, #2a0a50)`,
+            color: theme.purpleBright, border: `1px solid ${theme.purpleDim}60`,
+            padding: "0.7rem 2rem", fontSize: "0.95rem",
+            borderRadius: "10px", cursor: "pointer", fontFamily: theme.font,
+            boxShadow: `0 4px 20px ${theme.purpleDim}20, inset 0 1px 0 ${theme.purpleDim}30`,
+            transition: "all 0.25s",
           }}
+          onMouseEnter={e => { e.currentTarget.style.boxShadow = `0 6px 28px ${theme.purpleDim}40`; e.currentTarget.style.transform = "translateY(-2px)"; }}
+          onMouseLeave={e => { e.currentTarget.style.boxShadow = `0 4px 20px ${theme.purpleDim}20`; e.currentTarget.style.transform = "translateY(0)"; }}
         >
-          ✍️ Creación Libre — Describe tu personaje
+          ✍️ Creación Libre
         </button>
-        <div style={{ fontSize: "0.68rem", color: "#8060a0", marginTop: "0.3rem" }}>
-          Escribe tu clase, habilidades, equipo y apariencia
+        <div style={{ fontSize: "0.68rem", color: theme.purpleDim, marginTop: "0.4rem" }}>
+          Describe tu personaje — clase, equipo, apariencia
         </div>
       </div>
+
       <div style={{ textAlign: "center", display: "flex", gap: "1rem", justifyContent: "center" }}>
-        <button onClick={() => game.setPhase("race")} style={btnB}>← Volver</button>
+        <button onClick={() => game.setPhase("race")} style={btnB}
+          onMouseEnter={btnBHover}
+          onMouseLeave={btnBLeave}
+        >← Volver</button>
         <button
           onClick={() => {
             if (!game.selClass) return;
@@ -86,6 +92,8 @@ export function ClassSelect({ game }: Props) {
             game.setPhase(isMagicClass(game.selClass) ? "magicschool" : "name");
           }}
           style={btnP(!!game.selClass)}
+          onMouseEnter={btnPHover}
+          onMouseLeave={btnPLeave}
         >
           Continuar →
         </button>
